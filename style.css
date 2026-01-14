@@ -1,0 +1,121 @@
+:root{
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --accent: #4b9cea;
+  --muted: #6b7280;
+  --radius: 12px;
+  --gap: 16px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing: border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg, #eef6ff 0%, var(--bg) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  color:#12202b;
+}
+
+.container{
+  width:100%;
+  max-width:1100px;
+  display:grid;
+  grid-template-columns: 1fr 560px;
+  gap:24px;
+  align-items:stretch;
+}
+
+/* გვერდითი hero */
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  border-radius:var(--radius);
+  background: linear-gradient(135deg, rgba(75,156,234,0.12), rgba(75,156,234,0.04));
+  min-height:420px;
+}
+.hero-content{
+  text-align:center;
+}
+.hero-content h2{margin:0 0 8px;font-size:28px}
+.hero-content p{margin:0 0 14px;color:var(--muted)}
+.hero-content img{
+  width:100%;
+  max-width:320px;
+  border-radius:10px;
+  margin-top:12px;
+  box-shadow: 0 6px 20px rgba(18,32,43,0.08);
+}
+
+/* ფორმის ბილეთი */
+.form-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow: 0 10px 30px rgba(18,32,43,0.06);
+}
+.form-card h1{margin:0 0 18px;font-size:22px}
+form{display:block}
+
+/* სტრუქტურა */
+.row{
+  display:flex;
+  gap:var(--gap);
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.input-group{flex:1; min-width:160px; display:flex; flex-direction:column}
+.input-group.full{flex-basis:100%}
+.input-group label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.input-group input,
+.input-group select{
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6eef8;
+  background: #fbfdff;
+  font-size:15px;
+  outline:none;
+}
+.input-group input:focus,
+.input-group select:focus{box-shadow:0 0 0 4px rgba(75,156,234,0.08);border-color:var(--accent)}
+
+/* gender */
+.gender{border:0;padding:0;margin:0;display:flex;gap:12px;align-items:center}
+.gender legend{display:none}
+
+/* terms and actions */
+.terms{align-items:center}
+.checkbox{display:flex;gap:8px;align-items:center;font-size:14px}
+.actions{justify-content:flex-end;gap:12px}
+.btn{
+  padding:10px 18px;
+  border-radius:8px;
+  border:0;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow: 0 6px 18px rgba(75,156,234,0.16);
+}
+.btn.secondary{
+  background:transparent;
+  color:var(--muted);
+  box-shadow:none;
+  border:1px solid #e6eef8;
+}
+
+/* მაცნობა */
+.form-note{margin-top:12px;font-size:14px}
+
+/* smaller screens */
+@media (max-width:900px){
+  .container{grid-template-columns:1fr; padding:12px}
+  .hero{order:2}
+  .form-card{order:1}
+  .actions{justify-content:space-between}
+}

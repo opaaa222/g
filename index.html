@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>რეგისტრაცია</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <aside class="hero">
+      <!-- გვერდითი სურათი / ლოგო -->
+      <div class="hero-content">
+        <h2>მოგესალმებით!</h2>
+        <p>დარეგისტრირდით ჩვენი სერვისზე, ჩაწერეთ თქვენი მონაცემები და დაასრულეთ პროცესი.</p>
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=0" alt="hero image" />
+      </div>
+    </aside>
+
+    <section class="form-card">
+      <h1>სარეგისტრაციო ფორმა</h1>
+      <form id="regForm" novalidate>
+        <div class="row">
+          <div class="input-group">
+            <label for="firstName">სახელი</label>
+            <input id="firstName" name="firstName" type="text" required />
+          </div>
+
+          <div class="input-group">
+            <label for="lastName">გვარი</label>
+            <input id="lastName" name="lastName" type="text" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-group full">
+            <label for="email">ელ.ფოსტა</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-group">
+            <label for="phone">ტელეფონი</label>
+            <input id="phone" name="phone" type="tel" />
+          </div>
+
+          <div class="input-group">
+            <label for="dob">დაბ. თარიღი</label>
+            <input id="dob" name="dob" type="date" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-group">
+            <label for="password">პაროლი</label>
+            <input id="password" name="password" type="password" required minlength="6" />
+          </div>
+
+          <div class="input-group">
+            <label for="confirmPassword">გაიმეორეთ პაროლი</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" required minlength="6" />
+          </div>
+        </div>
+
+        <div class="row">
+          <fieldset class="gender">
+            <legend>სქესი</legend>
+            <label><input type="radio" name="gender" value="male" /> კაცი</label>
+            <label><input type="radio" name="gender" value="female" /> ქალი</label>
+            <label><input type="radio" name="gender" value="other" /> სხვა</label>
+          </fieldset>
+
+          <div class="input-group">
+            <label for="country">ქვეყანა</label>
+            <select id="country" name="country">
+              <option value="">არჩიეთ...</option>
+              <option>საქართველო</option>
+              <option>სხვა</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-group full">
+            <label for="address">მისამართი</label>
+            <input id="address" name="address" type="text" />
+          </div>
+        </div>
+
+        <div class="row terms">
+          <label class="checkbox">
+            <input id="agree" name="agree" type="checkbox" required />
+            ვეთანხმები წესებს და პირობებს
+          </label>
+        </div>
+
+        <div class="row actions">
+          <button type="submit" class="btn">რეგისტრაცია</button>
+          <button type="reset" class="btn secondary">გასუფთავება</button>
+        </div>
+
+        <p class="form-note" id="formMessage" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // მარტივი ვალიდაცია: პაროლების შესამოწმებელი
+    const form = document.getElementById('regForm');
+    const pass = document.getElementById('password');
+    const pass2 = document.getElementById('confirmPassword');
+    const msg = document.getElementById('formMessage');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+
+      if (pass.value !== pass2.value) {
+        msg.textContent = 'პაროლები ერთმანეთს არ ემთხვევა.';
+        msg.style.color = 'crimson';
+        pass.focus();
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        msg.textContent = 'გაივსეთ ყველა სავალდებულო ველი.';
+        msg.style.color = 'crimson';
+        return;
+      }
+
+      // აქ შეგიძლიათ გამოგზავნოთ AJAX-მოთხოვნა ან უბრალოდ აჩვენოთ შეტყობინება
+      msg.textContent = 'რეგისტრაცია წარმატებით გაიგზავნა!';
+      msg.style.color = 'green';
+
+      // მაგალითისთვის წაშლა (თუ გსურთ ფორმის რეალური გაგზავნა, გამოიყენეთ fetch/post)
+      // form.submit(); // თუ გინდათ ნატურალური გაგზავნა
+    });
+  </script>
+</body>
+</html>
